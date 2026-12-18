@@ -1,14 +1,16 @@
-# CK 竣港有限公司（Chun Kong Company Limited）官方網站
+# 匯昇活動策劃有限公司（Glow Up Event Limited Company）官方網站
 
-香港一站式活動統籌、物資租購、體育及文儀用品供應、專業校園印刷、淘寶企業代購及全港搬運物流官方網站。
+香港一站式活動策劃、場地用品租購、體育及文儀用品供應、專業校園印刷、淘寶企業代購及全港搬運物流官方網站。
 
 ## 公司資料
-- **公司名稱**：竣港有限公司 / Chun Kong Company Limited
+- **公司名稱**：匯昇活動策劃有限公司 / Glow Up Event Limited Company
+- **預計網域**：https://glowupevent.com.hk
 - **熱線 / WhatsApp**：`+852 6990 8080`
+- **官方電郵**：`info@glowupevent.com.hk`
 - **地址**：荃灣橫窩仔街2-8號永桂第三工業大廈 8樓817室
 
 ## 六大核心業務
-1. **活動統籌及用品租購**：Production、策劃管理、人手營運、牌照申請；Marquee 帳篷、摺檯摺椅、舞台 Backdrop 租借及展覽活動用品採購
+1. **活動策劃及用品租購**：Production、策劃管理、人手營運、牌照申請；Marquee 帳篷、摺檯摺椅、舞台 Backdrop 租借及展覽活動用品採購
 2. **體育用品採購**：學校及團體球類、田徑器材、體操墊及球場防護設施
 3. **文儀用品供應**：影印紙（A4 / A3）、辦公室文具、列印耗材批發及配送
 4. **專業校園印刷**：校刊年報、學生手冊、運動會場刊、橫額海報及獎狀證書
@@ -18,17 +20,11 @@
 ## 專案結構
 ```text
 .
-├── index.html          # 主頁面（零框架依賴，可直接瀏覽或部署至 GitHub Pages）
+├── index.html          # 主頁面（零框架依賴，可直接瀏覽或部署至 Cloudflare Pages）
 ├── css/
-│   └── style.css       # 品牌配色系統（取樣自官方 Logo）與動效樣式
+│   └── style.css       # 品牌配色系統（取樣自 Glow Up 官方名片 Logo）與動效樣式
 ├── js/
-│   └── main.js         # 捲動動效編排、六大業務互動工作台與 WhatsApp 即時報價產生器
+│   └── main.js         # 捲動動效編排、六大業務互動工作台與 WhatsApp / 電郵報價產生器
 └── assets/
-    └── images/         # 官方 Logo 處理檔與專屬實景風格配圖
-```
-
-## 本地預覽
-直接雙擊 `index.html` 於瀏覽器開啟，或於資料夾內執行任意靜態伺服器：
-```bash
-npx serve .
+    └── images/         # Glow Up 官方 Logo 處理檔與專屬商業實景配圖
 ```

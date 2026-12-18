@@ -1,5 +1,5 @@
 /* ==========================================================================
-   CK 竣港有限公司 (Chun Kong Company Limited)
+   匯昇活動策劃有限公司 (Glow Up Event Limited Company)
    Kinetic Motion Engine & Interactive Quote Workbench
    ========================================================================== */
 
@@ -7,21 +7,22 @@
   'use strict';
 
   const WHATSAPP_NUMBER = '85269908080';
+  const CONTACT_EMAIL = 'info@glowupevent.com.hk';
   const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // 六大核心業務結構化資料（深度對應 7 個參考網站及香港學校/企業採購實務）
+  // 六大核心業務結構化資料
   const SERVICES = {
     event: {
       index: '01 / 06',
-      tag: 'EVENT & RENTAL · 活動統籌及用品租購',
-      title: '活動統籌及用品租購',
+      tag: 'EVENT & RENTAL · 活動策劃及用品租購',
+      title: '活動策劃及用品租購',
       image: 'assets/images/service-event.jpg',
       alt: '香港戶外活動 3x3m 白色 Marquee 帳篷、摺檯摺椅及舞台背景板搭建現場',
       summary:
         '從前期策劃、牌照申請、現場人手營運，到 Marquee 帳篷、摺檯摺椅、舞台 Backdrop 租借及活動展覽用品採購，全盤統籌交付。',
       specs: [
         {
-          title: '活動製作與現場管理',
+          title: '活動策劃與現場管理',
           desc: 'Production、Event Planning & Management、Staffing 人手調配、現場 Operations 及相關牌照申請。'
         },
         {
@@ -134,7 +135,7 @@
       specs: [
         {
           title: '正規香港公司報價及發票',
-          desc: '將淘寶／天貓／1688 貨品及運費折算港幣，出具竣港有限公司報價單與 Invoice 配合核數。'
+          desc: '將淘寶／天貓／1688 貨品及運費折算港幣，出具匯昇活動策劃有限公司報價單與 Invoice 配合核數。'
         },
         {
           title: '代搵貨源及規格核對',
@@ -181,7 +182,6 @@
     }
   };
 
-  // 目前狀態
   let activeServiceKey = 'event';
   const selectedQuoteServices = new Set();
 
@@ -221,9 +221,9 @@
   const targetDateInput = document.getElementById('targetDate');
   const detailsInput = document.getElementById('details');
   const quotePreview = document.getElementById('quotePreview');
+  const emailQuoteBtn = document.getElementById('emailQuoteBtn');
   const copyQuoteBtn = document.getElementById('copyQuoteBtn');
 
-  // Toast 控制
   let toastTimer = null;
   function showToast(message) {
     if (!toastEl) return;
@@ -236,7 +236,7 @@
   }
 
   /* ========================================================================
-     1. 開場斜切幕布 + Hero 進場編排
+     1. 開場躍升幕布 + Hero 進場編排
      ======================================================================== */
   function initIntro() {
     if (REDUCED_MOTION) {
@@ -247,7 +247,6 @@
       return;
     }
 
-    // 確保首幀繪製完成後迅速展開，不讓訪客久等
     requestAnimationFrame(() => {
       setTimeout(() => {
         document.body.classList.remove('is-loading');
@@ -262,7 +261,7 @@
   }
 
   /* ========================================================================
-     2. 數字滾動計數器（Smooth Ease-Out Counter）
+     2. 數字滾動計數器
      ======================================================================== */
   let countersStarted = false;
   function startCounters() {
@@ -284,16 +283,14 @@
         const progress = Math.min(1, (now - startTime) / duration);
         const eased = 1 - Math.pow(1 - progress, 3);
         el.textContent = String(Math.round(target * eased));
-        if (progress < 1) {
-          requestAnimationFrame(tick);
-        }
+        if (progress < 1) requestAnimationFrame(tick);
       }
       requestAnimationFrame(tick);
     });
   }
 
   /* ========================================================================
-     3. 捲動進度條、導覽列狀態、浮動鈕與微距視差
+     3. 捲動進度條、導覽列狀態、浮動鈕自動避開頁尾與微距視差
      ======================================================================== */
   const parallaxEl = document.querySelector('[data-parallax]');
   const navLinks = Array.from(document.querySelectorAll('.site-nav .nav-link'));
@@ -326,19 +323,15 @@
         fabQuote.classList.toggle('is-visible', scrollY > 420 && !nearFooter);
       }
 
-      // Hero 圖片微距視差（僅桌面且非減動效模式）
       if (parallaxEl && !REDUCED_MOTION && window.innerWidth > 900 && scrollY < 900) {
-        const speed = Number(parallaxEl.dataset.parallax || 0.08);
+        const speed = Number(parallaxEl.dataset.parallax || 0.06);
         parallaxEl.style.transform = `translate3d(0, ${scrollY * speed}px, 0)`;
       }
 
-      // 導覽列當前區段高亮
       let currentId = '';
       observedSections.forEach((sec) => {
         const rect = sec.getBoundingClientRect();
-        if (rect.top <= 160) {
-          currentId = sec.id;
-        }
+        if (rect.top <= 160) currentId = sec.id;
       });
       navLinks.forEach((link) => {
         link.classList.toggle('is-active', link.getAttribute('href') === `#${currentId}`);
@@ -375,7 +368,6 @@
 
     revealEls.forEach((el) => revealObserver.observe(el));
 
-    // 防止直接點擊錨點快速跳轉時出現短暫未揭幕狀態
     const revealVisibleNow = () => {
       revealEls.forEach((el) => {
         if (el.classList.contains('is-visible')) return;
@@ -398,18 +390,18 @@
             }
           });
         },
-        { threshold: 0.25 }
+        { threshold: 0.2 }
       );
       timelineObserver.observe(timelineEl);
     }
   }
 
   /* ========================================================================
-     5. 六大核心業務互動工作台（滑動指示器 + 斜切轉場 + 規格 Stagger）
+     5. 六大核心業務互動工作台
      ======================================================================== */
   function updateIndicatorPosition(tabEl) {
     if (!workbenchIndicator || !tabEl || window.innerWidth <= 860) return;
-    const offsetTop = tabEl.offsetTop - 12; // 扣掉 rail padding (0.75rem = 12px)
+    const offsetTop = tabEl.offsetTop - 12;
     workbenchIndicator.style.transform = `translateY(${offsetTop}px)`;
     workbenchIndicator.style.height = `${tabEl.offsetHeight}px`;
   }
@@ -429,7 +421,6 @@
   }
 
   function syncQuoteButtonStates() {
-    // 1. 同步工作台內部的「加入報價清單」按鈕
     const isActiveSelected = selectedQuoteServices.has(activeServiceKey);
     if (stageAddQuoteBtn) {
       stageAddQuoteBtn.dataset.service = activeServiceKey;
@@ -440,7 +431,6 @@
       }
     }
 
-    // 2. 同步速查索引網格的每個「加入報價」按鈕
     document.querySelectorAll('[data-toggle-quote]').forEach((btn) => {
       const key = btn.dataset.toggleQuote;
       const selected = selectedQuoteServices.has(key);
@@ -448,13 +438,11 @@
       btn.textContent = selected ? '✓ 已加入報價' : '＋ 加入報價';
     });
 
-    // 3. 同步底部報價表單的勾選框
     serviceCheckboxes.forEach((checkbox) => {
       const key = checkbox.dataset.serviceKey;
       checkbox.checked = selectedQuoteServices.has(key);
     });
 
-    // 4. 更新頂部與浮動計數徽章
     const count = selectedQuoteServices.size;
     [headerQuoteCount, fabQuoteCount].forEach((badge) => {
       if (!badge) return;
@@ -478,7 +466,6 @@
 
     activeServiceKey = serviceKey;
 
-    // 更新 Tab ARIA 與滑動指示塊
     let activeTab = null;
     railTabs.forEach((tab) => {
       const isMatch = tab.dataset.service === serviceKey;
@@ -502,8 +489,7 @@
       stageAudience.textContent = data.audience;
       renderServiceSpecs(data.specs);
 
-      // 更新直接 WhatsApp 連結
-      const directMsg = `你好，我想查詢 CK 竣港的「${data.title}」服務報價。`;
+      const directMsg = `你好，我想查詢匯昇活動策劃（Glow Up Event）的「${data.title}」服務報價。`;
       stageWhatsappBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(directMsg)}`;
       syncQuoteButtonStates();
     };
@@ -513,7 +499,6 @@
       return;
     }
 
-    // 觸發動畫師級斜切遮罩轉場（Wipe）
     stageWipe.classList.remove('is-wiping');
     stageMedia.classList.add('is-entering');
     void stageWipe.offsetWidth;
@@ -543,7 +528,6 @@
   }
 
   function initWorkbench() {
-    // 預載其餘 5 張服務圖片以確保切換零閃爍
     Object.values(SERVICES).forEach((svc) => {
       const img = new Image();
       img.src = svc.image;
@@ -556,7 +540,6 @@
         }
       });
 
-      // 完整鍵盤方向鍵支援（WAI-ARIA Tabs Pattern）
       tab.addEventListener('keydown', (e) => {
         let nextIdx = null;
         if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
@@ -578,7 +561,6 @@
       });
     }
 
-    // Hero Chips / Footer / Directory 跳轉至指定服務工作台
     document.querySelectorAll('[data-jump-service], [data-select-workbench]').forEach((el) => {
       el.addEventListener('click', (e) => {
         const key = el.dataset.jumpService || el.dataset.selectWorkbench;
@@ -592,14 +574,12 @@
       });
     });
 
-    // 速查索引一鍵加入報價
     document.querySelectorAll('[data-toggle-quote]').forEach((btn) => {
       btn.addEventListener('click', () => {
         toggleServiceInQuote(btn.dataset.toggleQuote);
       });
     });
 
-    // 初始化第一個服務並對齊滑塊
     selectService('event', false);
     window.addEventListener('resize', () => {
       const activeTab = railTabs.find((t) => t.dataset.service === activeServiceKey);
@@ -608,7 +588,7 @@
   }
 
   /* ========================================================================
-     6. FAQ 手風琴（平滑 Grid 展開收合）
+     6. FAQ 手風琴
      ======================================================================== */
   function initFaq() {
     const items = Array.from(document.querySelectorAll('.faq-item'));
@@ -617,7 +597,6 @@
       if (!trigger) return;
       trigger.addEventListener('click', () => {
         const wasOpen = item.classList.contains('is-open');
-        // 單開模式保持版面俐落
         items.forEach((other) => {
           other.classList.remove('is-open');
           const otherBtn = other.querySelector('.faq-trigger');
@@ -633,7 +612,7 @@
   }
 
   /* ========================================================================
-     7. 互動式即時報價單 & WhatsApp 訊息產生器
+     7. 互動式即時報價單（WhatsApp + 電郵 + 一鍵複製）
      ======================================================================== */
   function buildQuoteMessage() {
     const chosenTitles = Array.from(selectedQuoteServices).map((k) => SERVICES[k].title);
@@ -645,7 +624,7 @@
     const details = detailsInput ? detailsInput.value.trim() : '';
 
     const lines = [
-      '你好，我想向 CK 竣港有限公司查詢報價：',
+      '你好，我想向匯昇活動策劃有限公司（Glow Up Event）查詢報價：',
       '',
       `【查詢服務】${serviceLine}`,
       `【機構類型】${clientType}`
@@ -699,12 +678,21 @@
       });
     }
 
+    if (emailQuoteBtn) {
+      emailQuoteBtn.addEventListener('click', () => {
+        const subject = '【網站報價查詢】匯昇活動策劃有限公司 Glow Up Event';
+        const body = buildQuoteMessage();
+        window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        showToast(`正在開啟電郵寄送至 ${CONTACT_EMAIL}`);
+      });
+    }
+
     if (copyQuoteBtn) {
       copyQuoteBtn.addEventListener('click', async () => {
         const text = buildQuoteMessage();
         try {
           await navigator.clipboard.writeText(text);
-          showToast('已複製查詢內容，可直接貼上發送給 6990 8080');
+          showToast('已複製查詢內容，可直接傳送給 6990 8080 或電郵');
         } catch {
           showToast('請手動選取右側預覽文字進行複製');
         }
