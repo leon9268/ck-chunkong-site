@@ -4,10 +4,16 @@
 
 ## 公司資料
 - **公司名稱**：匯昇活動策劃有限公司 / Glow Up Event Limited Company
-- **預計網域**：https://glowupevent.com.hk
+- **官方網域**：https://glowupevent.com.hk/
 - **熱線 / WhatsApp**：`+852 6990 8080`
 - **官方電郵**：`info@glowupevent.com.hk`
 - **地址**：荃灣橫窩仔街2-8號永桂第三工業大廈 8樓817室
+
+## SEO / GEO 與 AI 搜尋設定
+- `llms.txt` / `llms-full.txt`：供 ChatGPT、Perplexity、Gemini、Claude 等 AI 搜尋檢索的精簡與完整知識庫
+- `robots.txt` / `sitemap.xml`：搜尋與 AI 爬蟲索引配置
+- `_headers` / `_redirects`：Cloudflare Pages 安全標頭、快取策略及 `www` → 主網域 301 統一轉址
+- `index.html`：內建 `@graph` JSON-LD（`LocalBusiness`、`OfferCatalog`、`WebSite`、`FAQPage`、`BreadcrumbList`）
 
 ## 六大核心業務
 1. **活動策劃及用品租購**：Production、策劃管理、人手營運、牌照申請；Marquee 帳篷、摺檯摺椅、舞台 Backdrop 租借及展覽活動用品採購

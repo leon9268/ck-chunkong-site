@@ -1,0 +1,33 @@
+# 匯昇活動策劃有限公司 (Glow Up Event Limited Company)
+# https://glowupevent.com.hk/
+# LLMs / AI Search Index: https://glowupevent.com.hk/llms.txt
+
+User-agent: *
+Allow: /
+
+# Explicitly welcome AI search & retrieval crawlers
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://glowupevent.com.hk/sitemap.xml
