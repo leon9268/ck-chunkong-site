@@ -673,6 +673,10 @@
         e.preventDefault();
         const message = buildQuoteMessage();
         const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+        trackEvent('whatsapp_quote_click', {
+          lead_source: 'quote_form',
+          selected_services: Array.from(selectedQuoteServices).join(',') || 'unspecified'
+        });
         window.open(waUrl, '_blank', 'noopener,noreferrer');
         showToast('正在開啟 WhatsApp（6990 8080）傳送報價查詢');
       });
@@ -682,6 +686,10 @@
       emailQuoteBtn.addEventListener('click', () => {
         const subject = '【網站報價查詢】匯昇活動策劃有限公司 Glow Up Event';
         const body = buildQuoteMessage();
+        trackEvent('email_quote_click', {
+          lead_source: 'quote_form',
+          selected_services: Array.from(selectedQuoteServices).join(',') || 'unspecified'
+        });
         window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
         showToast(`正在開啟電郵寄送至 ${CONTACT_EMAIL}`);
       });
@@ -733,6 +741,43 @@
   }
 
   /* ========================================================================
+     9. GTM / Google Ads 轉化事件推送（dataLayer）
+     ======================================================================== */
+  function trackEvent(eventName, params = {}) {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: eventName, ...params });
+  }
+
+  function initConversionTracking() {
+    document.querySelectorAll('a[href^="https://wa.me/"]').forEach((link) => {
+      link.addEventListener('click', () => {
+        trackEvent('whatsapp_quote_click', {
+          lead_source: link.id || 'direct_link',
+          link_text: link.textContent.trim()
+        });
+      });
+    });
+
+    document.querySelectorAll('a[href^="tel:"]').forEach((link) => {
+      link.addEventListener('click', () => {
+        trackEvent('phone_call_click', {
+          lead_source: link.className || 'tel_link',
+          phone_number: '69908080'
+        });
+      });
+    });
+
+    document.querySelectorAll('a[href^="mailto:"]').forEach((link) => {
+      link.addEventListener('click', () => {
+        trackEvent('email_quote_click', {
+          lead_source: link.className || 'mailto_link',
+          email: CONTACT_EMAIL
+        });
+      });
+    });
+  }
+
+  /* ========================================================================
      啟動
      ======================================================================== */
   const yearEl = document.getElementById('currentYear');
@@ -744,6 +789,7 @@
   initFaq();
   initQuoteForm();
   initMobileMenu();
+  initConversionTracking();
 
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
