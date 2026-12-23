@@ -1,0 +1,851 @@
+/* ==========================================================================
+   匯昇活動策劃有限公司 (Glow Up Event Limited Company)
+   Event Equipment Rental Dedicated Landing Page Styles
+   建基於 style.css 品牌設計系統（暖象牙白 / 旭日橘 / 曜金 / 晴空藍 / 深藏藍）
+   ========================================================================== */
+
+/* Hero Banner（專為活動器材及帳篷租借設計） */
+.rental-hero {
+  position: relative;
+  padding-top: calc(var(--header-h) + 3.25rem);
+  padding-bottom: 3.75rem;
+  background:
+    radial-gradient(circle at 88% 15%, rgba(248, 156, 67, 0.14) 0%, rgba(248, 156, 67, 0) 45%),
+    radial-gradient(circle at 8% 92%, rgba(55, 149, 184, 0.1) 0%, rgba(55, 149, 184, 0) 42%),
+    var(--warm-50);
+  border-bottom: 1px solid var(--border-light);
+  overflow: hidden;
+}
+
+.breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-500);
+  margin-bottom: 1.25rem;
+}
+
+.breadcrumb a {
+  color: var(--sky-600);
+}
+
+.breadcrumb a:hover {
+  color: var(--orange-600);
+  text-decoration: underline;
+}
+
+.rental-hero__grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: 3rem;
+  align-items: center;
+}
+
+.rental-hero__title {
+  margin: 0 0 1.15rem;
+  font-size: clamp(2rem, 3.8vw, 3.2rem);
+  font-weight: 900;
+  line-height: 1.2;
+  color: var(--navy-900);
+  letter-spacing: -0.015em;
+}
+
+.rental-hero__title span {
+  color: var(--orange-500);
+}
+
+.rental-hero__lead {
+  margin: 0 0 1.65rem;
+  font-size: 1rem;
+  color: var(--ink-700);
+  max-width: 56ch;
+}
+
+.rental-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 1.85rem;
+}
+
+.highlight-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.78rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  background: var(--white);
+  color: var(--navy-900);
+  border: 1px solid var(--border-light);
+  border-left: 3px solid var(--orange-500);
+}
+
+.highlight-pill--sky {
+  border-left-color: var(--sky-500);
+}
+
+.rental-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+/* 右側三圖拼貼（實景建立信任感） */
+.rental-mosaic {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.rental-mosaic__item {
+  position: relative;
+  overflow: hidden;
+  background: var(--navy-900);
+  border: 1px solid var(--border-light);
+}
+
+.rental-mosaic__item--main {
+  grid-row: 1 / span 2;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 26px), calc(100% - 26px) 100%, 0 100%);
+}
+
+.rental-mosaic__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s var(--ease-expo);
+}
+
+.rental-mosaic__item:hover img {
+  transform: scale(1.04);
+}
+
+.rental-mosaic__caption {
+  position: absolute;
+  left: 0.65rem;
+  bottom: 0.65rem;
+  padding: 0.28rem 0.6rem;
+  background: rgba(28, 46, 74, 0.88);
+  color: var(--white);
+  font-size: 0.74rem;
+  font-weight: 600;
+  border-left: 2px solid var(--gold-400);
+}
+
+/* 荃灣自取提示橫幅 */
+.pickup-banner {
+  background: var(--navy-900);
+  color: var(--white);
+  padding: 1rem 0;
+  border-top: 2px solid var(--orange-500);
+}
+
+.pickup-banner__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.5rem;
+  font-size: 0.9rem;
+}
+
+.pickup-banner__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.25rem 0.65rem;
+  background: var(--orange-500);
+  color: var(--white);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  margin-right: 0.6rem;
+}
+
+.pickup-banner__note {
+  color: var(--gold-200);
+  font-size: 0.84rem;
+}
+
+/* 一鍵熱門套裝列 */
+.presets-bar {
+  background: var(--white);
+  border: 1px solid var(--border-light);
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.presets-bar__label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.presets-bar__label strong {
+  font-size: 0.95rem;
+  color: var(--navy-900);
+}
+
+.presets-bar__label span {
+  font-size: 0.8rem;
+  color: var(--ink-500);
+}
+
+.presets-bar__btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.preset-btn {
+  padding: 0.55rem 0.95rem;
+  font-size: 0.83rem;
+  font-weight: 700;
+  background: var(--warm-50);
+  color: var(--navy-900);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  transition: all 0.22s var(--ease-expo);
+}
+
+.preset-btn:hover {
+  background: var(--orange-500);
+  border-color: var(--orange-500);
+  color: var(--white);
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   自助選品器主佈局（左：器材分類目錄｜右：即時報價清單固定側欄）
+   ========================================================================== */
+.builder-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.38fr) minmax(320px, 0.78fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+/* 分類快速過濾頁籤 */
+.cat-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.cat-pill {
+  padding: 0.5rem 1rem;
+  font-size: 0.86rem;
+  font-weight: 700;
+  background: var(--white);
+  color: var(--ink-700);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cat-pill:hover {
+  border-color: var(--navy-900);
+  color: var(--navy-900);
+}
+
+.cat-pill.is-active {
+  background: var(--navy-900);
+  border-color: var(--navy-900);
+  color: var(--white);
+}
+
+/* 器材群組與卡片 */
+.catalog-group {
+  margin-bottom: 2.25rem;
+}
+
+.catalog-group.is-hidden {
+  display: none;
+}
+
+.catalog-group__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.75rem;
+  margin-bottom: 1rem;
+  border-bottom: 2px solid var(--navy-900);
+}
+
+.catalog-group__head h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: var(--navy-900);
+}
+
+.catalog-group__en {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--sky-600);
+}
+
+.item-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.rental-item {
+  background: var(--white);
+  border: 1px solid var(--border-light);
+  padding: 1.25rem 1.35rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(240px, 0.85fr);
+  gap: 1.25rem;
+  align-items: center;
+  transition: border-color 0.2s ease, box-shadow 0.25s ease;
+}
+
+.rental-item:hover {
+  border-color: rgba(227, 95, 38, 0.45);
+  box-shadow: 0 8px 24px rgba(28, 46, 74, 0.06);
+}
+
+.rental-item__title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+}
+
+.rental-item__title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--navy-900);
+}
+
+.rental-item__en {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-500);
+}
+
+.rental-item__desc {
+  margin: 0 0 0.55rem;
+  font-size: 0.85rem;
+  color: var(--ink-700);
+  line-height: 1.55;
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.spec-tag {
+  display: inline-block;
+  padding: 0.18rem 0.52rem;
+  font-size: 0.73rem;
+  font-weight: 700;
+  border-radius: var(--radius-xs);
+}
+
+.spec-tag--free {
+  background: #E6F6EC;
+  color: #166534;
+  border: 1px solid #BBF7D0;
+}
+
+.spec-tag--extra {
+  background: var(--orange-100);
+  color: var(--orange-600);
+  border: 1px solid rgba(227, 95, 38, 0.25);
+}
+
+.spec-tag--info {
+  background: var(--sky-100);
+  color: var(--sky-600);
+}
+
+/* 控制列：規格選單 + 數量 + 加入按鈕 */
+.rental-item__controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.control-select {
+  width: 100%;
+  padding: 0.56rem 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: var(--warm-50);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xs);
+  color: var(--navy-900);
+}
+
+.control-select:focus {
+  outline: none;
+  border-color: var(--orange-500);
+  background: var(--white);
+}
+
+.control-row {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: stretch;
+}
+
+.qty-stepper {
+  display: grid;
+  grid-template-columns: 32px 1fr 32px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xs);
+  background: var(--white);
+  overflow: hidden;
+}
+
+.qty-stepper button {
+  border: 0;
+  background: var(--warm-50);
+  color: var(--navy-900);
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.qty-stepper button:hover {
+  background: var(--warm-100);
+}
+
+.qty-stepper input {
+  width: 100%;
+  border: 0;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--navy-900);
+  background: var(--white);
+  -moz-appearance: textfield;
+}
+
+.qty-stepper input::-webkit-outer-spin-button,
+.qty-stepper input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.add-item-btn {
+  padding: 0.55rem 0.9rem;
+  font-size: 0.86rem;
+  font-weight: 700;
+  background: var(--navy-900);
+  color: var(--white);
+  border: 0;
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.add-item-btn:hover {
+  background: var(--orange-500);
+}
+
+.add-item-btn:active {
+  transform: scale(0.97);
+}
+
+/* 可選配送及裝拆增值服務卡片 */
+.addon-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.addon-card {
+  position: relative;
+  cursor: pointer;
+  display: block;
+}
+
+.addon-card input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  cursor: pointer;
+}
+
+.addon-card__box {
+  height: 100%;
+  padding: 1.1rem 1.15rem;
+  background: var(--white);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  transition: all 0.22s ease;
+}
+
+.addon-card__title {
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: var(--navy-900);
+}
+
+.addon-card__sub {
+  font-size: 0.8rem;
+  color: var(--ink-500);
+  line-height: 1.5;
+}
+
+.addon-card__tag {
+  margin-top: auto;
+  padding-top: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--orange-600);
+}
+
+.addon-card input:checked + .addon-card__box {
+  background: var(--navy-900);
+  border-color: var(--navy-900);
+  box-shadow: inset 4px 0 0 var(--orange-500);
+}
+
+.addon-card input:checked + .addon-card__box .addon-card__title {
+  color: var(--white);
+}
+
+.addon-card input:checked + .addon-card__box .addon-card__sub {
+  color: rgba(255, 255, 255, 0.76);
+}
+
+.addon-card input:checked + .addon-card__box .addon-card__tag {
+  color: var(--gold-400);
+}
+
+/* ==========================================================================
+   右側固定報價清單側欄（Sticky Selection Drawer）
+   ========================================================================== */
+.selection-panel {
+  position: sticky;
+  top: calc(var(--header-h) + 1.25rem);
+  background: var(--white);
+  border: 1px solid var(--border-light);
+  border-top: 4px solid var(--orange-500);
+  box-shadow: 0 18px 42px rgba(28, 46, 74, 0.08);
+}
+
+.selection-panel__head {
+  padding: 1.15rem 1.35rem;
+  background: var(--navy-900);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.selection-panel__head h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.selection-clear {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 0.24rem 0.6rem;
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+}
+
+.selection-clear:hover {
+  border-color: var(--gold-400);
+  color: var(--gold-400);
+}
+
+.selection-panel__body {
+  padding: 1.25rem 1.35rem;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.selection-empty {
+  text-align: center;
+  padding: 1.6rem 0.5rem;
+  color: var(--ink-500);
+  font-size: 0.88rem;
+}
+
+.selection-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.selection-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px dashed var(--border-light);
+  font-size: 0.86rem;
+}
+
+.selection-row:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.selection-row__name {
+  font-weight: 700;
+  color: var(--navy-900);
+}
+
+.selection-row__opt {
+  display: block;
+  font-size: 0.77rem;
+  color: var(--ink-500);
+  margin-top: 2px;
+}
+
+.selection-row__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.mini-qty-btn {
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--border-strong);
+  background: var(--warm-50);
+  color: var(--navy-900);
+  font-weight: 700;
+  cursor: pointer;
+  border-radius: var(--radius-xs);
+  line-height: 1;
+}
+
+.mini-qty-btn:hover {
+  background: var(--navy-900);
+  color: var(--white);
+}
+
+.mini-qty-val {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 700;
+  min-width: 22px;
+  text-align: center;
+}
+
+.selection-addons {
+  margin-top: 0.9rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--border-light);
+  font-size: 0.8rem;
+  color: var(--ink-700);
+}
+
+.selection-addons strong {
+  color: var(--navy-900);
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+.selection-panel__foot {
+  padding: 1.15rem 1.35rem;
+  background: var(--warm-50);
+  border-top: 1px solid var(--border-light);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.selection-panel__note {
+  margin: 0;
+  font-size: 0.77rem;
+  color: var(--ink-500);
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   報價詳情與進退場時間表單
+   ========================================================================== */
+.time-warning {
+  padding: 0.85rem 1rem;
+  background: var(--orange-100);
+  border-left: 4px solid var(--orange-500);
+  font-size: 0.84rem;
+  color: var(--navy-900);
+  line-height: 1.6;
+}
+
+.form-row--3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.tbc-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-700);
+  margin-top: 0.35rem;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   PyjamaHK 風格分類互動式 FAQ（Tab + Smooth Accordion）
+   ========================================================================== */
+.faq-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 1.75rem;
+}
+
+.faq-tab {
+  padding: 0.62rem 1.15rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  background: var(--warm-50);
+  color: var(--ink-700);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  transition: all 0.22s var(--ease-expo);
+}
+
+.faq-tab:hover {
+  border-color: var(--navy-900);
+  color: var(--navy-900);
+}
+
+.faq-tab.is-active {
+  background: var(--navy-900);
+  border-color: var(--navy-900);
+  color: var(--white);
+  box-shadow: inset 0 -3px 0 var(--orange-500);
+}
+
+.faq-group {
+  display: none;
+}
+
+.faq-group.is-active {
+  display: block;
+}
+
+/* 手機底部懸浮已選清單條 */
+.mobile-cart-bar {
+  display: none;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 920;
+  background: var(--navy-900);
+  color: var(--white);
+  border-top: 2px solid var(--orange-500);
+  padding: 0.75rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  box-shadow: 0 -8px 24px rgba(17, 31, 51, 0.28);
+}
+
+.mobile-cart-bar__info {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.mobile-cart-bar__info strong {
+  font-family: var(--font-mono);
+  color: var(--gold-400);
+  margin: 0 0.2rem;
+}
+
+/* ==========================================================================
+   響應式斷點
+   ========================================================================== */
+@media (max-width: 1080px) {
+  .rental-hero__grid,
+  .builder-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .selection-panel {
+    position: static;
+  }
+
+  .addon-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .rental-item {
+    grid-template-columns: 1fr;
+  }
+
+  .form-row--3 {
+    grid-template-columns: 1fr;
+  }
+
+  .rental-mosaic {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+  }
+
+  .rental-mosaic__item--main {
+    grid-column: 1 / span 2;
+    grid-row: 1;
+    aspect-ratio: 16 / 10;
+  }
+
+  .mobile-cart-bar.has-items {
+    display: flex;
+  }
+
+  body.has-mobile-cart {
+    padding-bottom: 68px;
+  }
+}

@@ -211,6 +211,7 @@
   const stageAudience = document.getElementById('stageAudience');
   const stageAddQuoteBtn = document.getElementById('stageAddQuoteBtn');
   const stageWhatsappBtn = document.getElementById('stageWhatsappBtn');
+  const stageRentalPageBtn = document.getElementById('stageRentalPageBtn');
 
   // Quote Form DOM
   const quoteForm = document.getElementById('quoteForm');
@@ -293,7 +294,7 @@
      3. 捲動進度條、導覽列狀態、浮動鈕自動避開頁尾與微距視差
      ======================================================================== */
   const parallaxEl = document.querySelector('[data-parallax]');
-  const navLinks = Array.from(document.querySelectorAll('.site-nav .nav-link'));
+  const navLinks = Array.from(document.querySelectorAll('.site-nav .nav-link[href^="#"]'));
   const observedSections = navLinks
     .map((link) => document.querySelector(link.getAttribute('href')))
     .filter(Boolean);
@@ -491,6 +492,9 @@
 
       const directMsg = `你好，我想查詢匯昇活動策劃（Glow Up Event）的「${data.title}」服務報價。`;
       stageWhatsappBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(directMsg)}`;
+      if (stageRentalPageBtn) {
+        stageRentalPageBtn.hidden = serviceKey !== 'event';
+      }
       syncQuoteButtonStates();
     };
 
