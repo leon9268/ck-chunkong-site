@@ -16,7 +16,7 @@
       index: '01 / 06',
       tag: 'EVENT & RENTAL · 活動策劃及用品租購',
       title: '活動策劃及用品租購',
-      image: 'assets/images/service-event.jpg',
+      image: 'assets/images/service-event.webp',
       alt: '香港戶外活動 3x3m 白色 Marquee 帳篷、摺檯摺椅及舞台背景板搭建現場',
       summary:
         '從前期策劃、牌照申請、現場人手營運，到 Marquee 帳篷、摺檯摺椅、舞台 Backdrop 租借及活動展覽用品採購，全盤統籌交付。',
@@ -44,7 +44,7 @@
       index: '02 / 06',
       tag: 'SPORTS EQUIPMENT · 體育用品採購',
       title: '體育用品採購',
-      image: 'assets/images/service-sports.jpg',
+      image: 'assets/images/service-sports.webp',
       alt: '香港學校體育館球類收納車、籃球排球羽毛球及田徑跨欄器材',
       summary:
         '熟悉香港學校及康體團體採購流程，提供各類球類消耗品、田徑競賽器材、體操墊及球場工程防護設施，輕鬆完成學年採購。',
@@ -72,7 +72,7 @@
       index: '03 / 06',
       tag: 'OFFICE STATIONERY · 文儀用品供應',
       title: '文儀用品供應',
-      image: 'assets/images/service-stationery.jpg',
+      image: 'assets/images/service-stationery.webp',
       alt: '整齊疊放的 A4 影印紙、檔案夾、桌面文具與辦公室列印耗材',
       summary:
         '為香港辦公室、學校校務處及非牟利機構穩定供應影印紙、檔案收納、日常文具及列印耗材，支援定期補貨及整箱直送。',
@@ -100,7 +100,7 @@
       index: '04 / 06',
       tag: 'CAMPUS PRINTING · 專業校園印刷',
       title: '專業校園印刷',
-      image: 'assets/images/service-printing.jpg',
+      image: 'assets/images/service-printing.webp',
       alt: '專業校園精裝校刊、學生手冊、練習簿與高品質印刷打稿色樣',
       summary:
         '貼合香港學校學年節奏，由版面印刷製作、打稿校色至裝釘送校一條龍跟進，涵蓋日常教學刊物至大型校慶特刊。',
@@ -128,7 +128,7 @@
       index: '05 / 06',
       tag: 'TAOBAO SOURCING · 淘寶代購及企業集運',
       title: '淘寶代購及企業集運',
-      image: 'assets/images/service-taobao.jpg',
+      image: 'assets/images/service-taobao.webp',
       alt: '現代整潔的香港企業集運驗貨倉庫與分檢物流紙箱',
       summary:
         '專為香港學校、社福機構及企業解決內地網購報銷難題：代找貨源、港幣正式報價單及發票配合、驗貨集運直送上門。',
@@ -156,7 +156,7 @@
       index: '06 / 06',
       tag: 'MOVING & LOGISTICS · 專業搬運及物流',
       title: '專業搬運及物流',
-      image: 'assets/images/service-moving.jpg',
+      image: 'assets/images/service-moving.webp',
       alt: '香港專業搬運團隊將妥善包裝的辦公室及活動物資裝車運送',
       summary:
         '覆蓋全港十八區寫字樓、學校、家居搬遷及活動物資運送，配備專業保護包裝、拆裝工具及存倉選項，準時可靠。',
