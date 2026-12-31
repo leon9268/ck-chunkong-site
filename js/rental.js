@@ -504,9 +504,11 @@
     );
 
     if (menuToggle && mobileDrawer) {
+      mobileDrawer.inert = true;
       const setOpen = (isOpen) => {
         menuToggle.setAttribute('aria-expanded', String(isOpen));
         mobileDrawer.setAttribute('aria-hidden', String(!isOpen));
+        mobileDrawer.inert = !isOpen;
         mobileDrawer.classList.toggle('is-open', isOpen);
         document.body.style.overflow = isOpen ? 'hidden' : '';
       };

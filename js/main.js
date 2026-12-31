@@ -182,6 +182,14 @@
     }
   };
 
+  // 四大獨立業務專頁對應映射
+  const SERVICE_PAGES = {
+    event: { url: 'event-equipment-rental/', label: '進入器材自助報價專頁 →' },
+    printing: { url: 'campus-printing/', label: '進入校園印刷專頁了解詳情 →' },
+    taobao: { url: 'taobao-corporate-sourcing/', label: '進入淘寶企業代購專頁 →' },
+    moving: { url: 'office-school-moving/', label: '進入商業及學校搬運專頁 →' }
+  };
+
   let activeServiceKey = 'event';
   const selectedQuoteServices = new Set();
 
@@ -343,10 +351,10 @@
   }
 
   /* ========================================================================
-     4. Scroll Reveal 與流程時間軸繪製動畫
+     4. Scroll Reveal 與流程時間軸繪製動畫（漸進增強：僅動畫尚未進入視窗的元素）
      ======================================================================== */
   function initScrollObservers() {
-    const revealEls = document.querySelectorAll('.reveal');
+    const revealEls = Array.from(document.querySelectorAll('.reveal'));
     const timelineEl = document.getElementById('processTimeline');
 
     if (REDUCED_MOTION || !('IntersectionObserver' in window)) {
@@ -354,6 +362,10 @@
       if (timelineEl) timelineEl.classList.add('is-drawn');
       return;
     }
+
+    // 僅針對目前位於首屏下方的區塊套用進場動畫，確保首屏與爬蟲永遠立即可見
+    const pendingEls = revealEls.filter((el) => el.getBoundingClientRect().top > window.innerHeight * 0.95);
+    pendingEls.forEach((el) => el.classList.add('will-reveal'));
 
     const revealObserver = new IntersectionObserver(
       (entries, observer) => {
@@ -367,10 +379,10 @@
       { threshold: 0.04, rootMargin: '0px 0px 80px 0px' }
     );
 
-    revealEls.forEach((el) => revealObserver.observe(el));
+    pendingEls.forEach((el) => revealObserver.observe(el));
 
     const revealVisibleNow = () => {
-      revealEls.forEach((el) => {
+      pendingEls.forEach((el) => {
         if (el.classList.contains('is-visible')) return;
         const rect = el.getBoundingClientRect();
         if (rect.top < window.innerHeight + 120) {
@@ -493,7 +505,15 @@
       const directMsg = `你好，我想查詢匯昇活動策劃（Glow Up Event）的「${data.title}」服務報價。`;
       stageWhatsappBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(directMsg)}`;
       if (stageRentalPageBtn) {
-        stageRentalPageBtn.hidden = serviceKey !== 'event';
+        const pageInfo = SERVICE_PAGES[serviceKey];
+        if (pageInfo) {
+          stageRentalPageBtn.hidden = false;
+          stageRentalPageBtn.href = pageInfo.url;
+          const labelSpan = stageRentalPageBtn.querySelector('.btn__label');
+          if (labelSpan) labelSpan.textContent = pageInfo.label;
+        } else {
+          stageRentalPageBtn.hidden = true;
+        }
       }
       syncQuoteButtonStates();
     };
@@ -719,10 +739,12 @@
      ======================================================================== */
   function initMobileMenu() {
     if (!menuToggle || !mobileDrawer) return;
+    mobileDrawer.inert = true;
 
     function setOpen(isOpen) {
       menuToggle.setAttribute('aria-expanded', String(isOpen));
       mobileDrawer.setAttribute('aria-hidden', String(!isOpen));
+      mobileDrawer.inert = !isOpen;
       mobileDrawer.classList.toggle('is-open', isOpen);
       document.body.style.overflow = isOpen ? 'hidden' : '';
     }

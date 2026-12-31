@@ -59,6 +59,7 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <link rel="preload" as="image" href="assets/images/hero-event.webp" fetchpriority="high">
+  <noscript><style>.intro-curtain{display:none!important}.line-mask__inner,.hero-stagger,.hero-stage,.reveal{opacity:1!important;transform:none!important}</style></noscript>
 
   <!-- Structured Data (@graph: Organization/LocalBusiness + OfferCatalog + WebSite + FAQPage + BreadcrumbList) -->
   <script type="application/ld+json">
@@ -264,12 +265,12 @@
       </a>
 
       <nav class="site-nav" aria-label="主導覽列">
-        <a href="event-equipment-rental/" class="nav-link">器材及帳篷租借</a>
-        <a href="#services" class="nav-link">核心業務</a>
-        <a href="#index" class="nav-link">服務一覽</a>
-        <a href="#process" class="nav-link">合作流程</a>
-        <a href="#faq" class="nav-link">常見問題</a>
-        <a href="#quote" class="nav-link">聯絡報價</a>
+        <a href="event-equipment-rental/" class="nav-link">器材租借</a>
+        <a href="taobao-corporate-sourcing/" class="nav-link">淘寶代購</a>
+        <a href="office-school-moving/" class="nav-link">商業搬運</a>
+        <a href="campus-printing/" class="nav-link">校園印刷</a>
+        <a href="#services" class="nav-link">全部業務</a>
+        <a href="#quote" class="nav-link">即時報價</a>
       </nav>
 
       <div class="header-actions">
@@ -291,17 +292,17 @@
     </div>
   </header>
 
-  <!-- 手機版全屏選單抽屜 -->
-  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+  <!-- 手機版全屏選單抽屜（預設 inert 防止關閉時焦點穿透） -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true" inert>
     <div class="mobile-drawer__inner">
       <div class="mobile-drawer__eyebrow">NAVIGATION · 匯昇活動策劃</div>
       <nav class="mobile-drawer__nav" aria-label="手機導覽列">
-        <a href="event-equipment-rental/" class="mobile-drawer__link"><span>NEW</span>活動器材及帳篷租借專頁</a>
-        <a href="#services" class="mobile-drawer__link"><span>01</span>核心業務工作台</a>
-        <a href="#index" class="mobile-drawer__link"><span>02</span>六大服務一覽</a>
-        <a href="#process" class="mobile-drawer__link"><span>03</span>採購與合作流程</a>
-        <a href="#faq" class="mobile-drawer__link"><span>04</span>常見採購問題</a>
-        <a href="#quote" class="mobile-drawer__link"><span>05</span>即時報價及聯絡</a>
+        <a href="event-equipment-rental/" class="mobile-drawer__link"><span>01</span>活動器材及帳篷租借專頁</a>
+        <a href="taobao-corporate-sourcing/" class="mobile-drawer__link"><span>02</span>淘寶企業及學校代購專頁</a>
+        <a href="office-school-moving/" class="mobile-drawer__link"><span>03</span>寫字樓、學校及展覽搬運專頁</a>
+        <a href="campus-printing/" class="mobile-drawer__link"><span>04</span>專業校園及活動印刷專頁</a>
+        <a href="#services" class="mobile-drawer__link"><span>05</span>六大核心業務工作台</a>
+        <a href="#quote" class="mobile-drawer__link"><span>06</span>即時報價及聯絡</a>
       </nav>
       <div class="mobile-drawer__contact">
         <p class="mobile-drawer__meta">香港熱線 / WhatsApp</p>
@@ -573,7 +574,10 @@
               <li>展覽攤位、環保展板、噴畫橫額及禮品採購</li>
             </ul>
             <div class="dir-card__foot">
-              <button type="button" class="text-action" data-select-workbench="event">查看詳情</button>
+              <div class="dir-card__links">
+                <a href="event-equipment-rental/" class="page-link-action">進入器材專頁 →</a>
+                <button type="button" class="text-action" data-select-workbench="event">快速預覽</button>
+              </div>
               <button type="button" class="pill-toggle" data-toggle-quote="event">＋ 加入報價</button>
             </div>
           </article>
@@ -627,7 +631,10 @@
               <li>大型橫額 Banner、易拉架、場地海報及貼紙</li>
             </ul>
             <div class="dir-card__foot">
-              <button type="button" class="text-action" data-select-workbench="printing">查看詳情</button>
+              <div class="dir-card__links">
+                <a href="campus-printing/" class="page-link-action">進入印刷專頁 →</a>
+                <button type="button" class="text-action" data-select-workbench="printing">快速預覽</button>
+              </div>
               <button type="button" class="pill-toggle" data-toggle-quote="printing">＋ 加入報價</button>
             </div>
           </article>
@@ -645,7 +652,10 @@
               <li>到港點貨驗收，安排專車直送學校或寫字樓</li>
             </ul>
             <div class="dir-card__foot">
-              <button type="button" class="text-action" data-select-workbench="taobao">查看詳情</button>
+              <div class="dir-card__links">
+                <a href="taobao-corporate-sourcing/" class="page-link-action">進入代購專頁 →</a>
+                <button type="button" class="text-action" data-select-workbench="taobao">快速預覽</button>
+              </div>
               <button type="button" class="pill-toggle" data-toggle-quote="taobao">＋ 加入報價</button>
             </div>
           </article>
@@ -663,7 +673,10 @@
               <li>大型傢俬拆裝、棄置清拆及長短期存倉支援</li>
             </ul>
             <div class="dir-card__foot">
-              <button type="button" class="text-action" data-select-workbench="moving">查看詳情</button>
+              <div class="dir-card__links">
+                <a href="office-school-moving/" class="page-link-action">進入搬運專頁 →</a>
+                <button type="button" class="text-action" data-select-workbench="moving">快速預覽</button>
+              </div>
               <button type="button" class="pill-toggle" data-toggle-quote="moving">＋ 加入報價</button>
             </div>
           </article>
@@ -1015,15 +1028,14 @@
         </div>
 
         <div class="footer-col">
-          <h4>六大核心業務</h4>
+          <h4>獨立專頁及核心業務</h4>
           <ul>
             <li><a href="event-equipment-rental/">活動器材及帳篷租借（專頁）</a></li>
-            <li><a href="#services" data-jump-service="event">活動策劃及用品租購</a></li>
+            <li><a href="taobao-corporate-sourcing/">淘寶企業及學校代購（專頁）</a></li>
+            <li><a href="office-school-moving/">寫字樓、學校及展覽搬運（專頁）</a></li>
+            <li><a href="campus-printing/">專業校園及活動印刷（專頁）</a></li>
             <li><a href="#services" data-jump-service="sports">體育用品採購</a></li>
             <li><a href="#services" data-jump-service="stationery">文儀用品供應</a></li>
-            <li><a href="#services" data-jump-service="printing">專業校園印刷</a></li>
-            <li><a href="#services" data-jump-service="taobao">淘寶代購及企業集運</a></li>
-            <li><a href="#services" data-jump-service="moving">專業搬運及物流</a></li>
           </ul>
         </div>
 
